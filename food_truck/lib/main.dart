@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:observability/observability.dart';
 
-void main() {
+import 'core/di/injector.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await ObservabilityInitializer.setup(getIt);
+
   runApp(const MyApp());
 }
 
